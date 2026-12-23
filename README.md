@@ -34,3 +34,14 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+
+
+| # | Check | Result | Evidence |
+|---|---|---|---|
+| 1 | reconnect(webCall) | PASS/FAIL | Chrome ✅, Firefox ✅, iOS Safari ❌ (error: ...) |
+| 2 | next_step reliability | 19/20 | logs: ... |
+| 3 | artifact.messages ordering | PASS | sample: ... |
+| 4 | restricted public key | PASS | error: "assistant not allowed" |
+| 5 | latency + cost | PASS | transition 1.4s, cost $0.11/min |
+| 6 | accent transcription | PASS | sample transcript: ... |
