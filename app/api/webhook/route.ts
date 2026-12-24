@@ -14,18 +14,19 @@ export async function POST(req: NextRequest) {
 
   // tool-calls: reply synchronously (check 2)
   if (type === 'tool-calls') {
-    const toolCalls = body.message.toolCalls ?? [];
-    return NextResponse.json({
-      results: toolCalls.map((tc: any) => ({
-        toolCallId: tc.id,
-        result: JSON.stringify({
-          action: 'ask',
-          question_id: 'q2',
-          say: 'Second question here?',
-        }),
-      })),
-    });
-  }
+  const toolCalls = body.message.toolCallList ?? body.message.toolCalls ?? [];
+  return NextResponse.json({
+    results: toolCalls.map((tc: any) => ({
+      name: tc.function?.name ?? tc.name,
+      toolCallId: tc.id,
+      result: JSON.stringify({
+        action: 'ask',
+        question_id: 'q2',
+        say: 'Second question here?',
+      }),
+    })),
+  });
+}
 
   return NextResponse.json({ ok: true });
 }
